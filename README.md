@@ -1,113 +1,15 @@
-# CodeGuardian
+# 💫 About Me:
+💻 Aspiring Data Analyst & DevOps Engineer<br><br>📊 Data Analytics: Python • SQL • Power BI • Tableau • Excel<br><br>⚙️ DevOps: Familiar with Git • GitHub • Linux • Docker • Kubernetes • Jenkins • Terraform • AWS<br><br>🚀 Passionate about building scalable solutions, automating workflows, and transforming data into meaningful insights.<br><br>🌱 Continuously learning, building projects, and exploring modern technologies.<br><br>🤝 Open to Full-Time Opportunities.
 
-CodeGuardian is a production-oriented, full-stack code quality and security intelligence platform with a React dashboard, Express API, MongoDB models, GitHub integration hooks, rule-based scanning, optional AI review, and containerized deployment support.
 
-## Problem
-Development teams need an understandable view of repository security, code quality, dependencies, and pull request risk without placing untrusted repository code on external services or exposing credentials to browser code.
+# 💻 Tech Stack:
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![Windows Terminal](https://img.shields.io/badge/Windows%20Terminal-%234D4D4D.svg?style=for-the-badge&logo=windows-terminal&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Anaconda](https://img.shields.io/badge/Anaconda-%2344A833.svg?style=for-the-badge&logo=anaconda&logoColor=white) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white) ![Snowflake](https://img.shields.io/badge/snowflake-%2329B5E8.svg?style=for-the-badge&logo=snowflake&logoColor=white) ![Jenkins](https://img.shields.io/badge/jenkins-%232C5263.svg?style=for-the-badge&logo=jenkins&logoColor=white) ![MicrosoftSQLServer](https://img.shields.io/badge/Microsoft%20SQL%20Server-CC2927?style=for-the-badge&logo=microsoft%20sql%20server&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![Plotly](https://img.shields.io/badge/Plotly-%233F4F75.svg?style=for-the-badge&logo=plotly&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Scipy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=for-the-badge&logo=scipy&logoColor=%white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
+# 📊 GitHub Stats:
+![](https://github-readme-stats.shion.dev/api?username=Vinay957-analyst&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
+![](https://streak-stats.demolab.com/?user=Vinay957-analyst&theme=dark&hide_border=false)<br/>
+![](https://github-readme-stats.shion.dev/api/top-langs/?username=Vinay957-analyst&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
 
-## Architecture
-```text
-Browser -> React/Vite/Tailwind -> Express REST API -> MongoDB
-                                      |
-                                      +-> GitHub API (backend token)
-                                      +-> Rule/Semgrep scanner
-                                      +-> Optional LLM API
-```
+---
+[![](https://komarev.com/ghpvc/?username=Vinay957-analyst&icon=0&color=0)](https://visitcount.itsvg.in)
 
-## Technology
-- Frontend: React 19, TypeScript, Tailwind CSS, React Router, Axios, Recharts
-- Backend: Node.js, Express, Mongoose, JWT, bcrypt
-- Data: MongoDB
-- Security: Helmet, CORS allowlist, centralized validation/error handling
-- Scanning: Semgrep container and safe rule-based fallback
-- Deployment: Docker Compose and GitHub Actions
-
-## Features
-Landing, authentication, dashboard, repository connection, analysis, findings, quality, dependencies, pull requests, history, settings/admin concepts, dark/light themes, notifications, charts, loading/error states, and responsive navigation.
-
-## Repository layout
-```text
-CodeGuardian/
-  frontend/       React application
-  backend/        Express API
-  scanner/        Semgrep container
-  docs/           Additional documentation
-  .github/workflows/
-  docker-compose.yml
-```
-
-## Local setup
-1. Install Node.js 22+, MongoDB (or Docker), and Git.
-2. Copy `.env.example` to `backend/.env` and set values.
-3. Install and run:
-```powershell
-cd frontend
-npm.cmd install
-npm.cmd run dev
-
-cd ../backend
-npm.cmd install
-npm.cmd start
-```
-MongoDB must be running locally or `MONGODB_URI` must point to your database.
-
-### Environment
-- `MONGODB_URI`: MongoDB connection string.
-- `JWT_SECRET`: long random secret for session tokens.
-- `CORS_ORIGIN`: comma-separated allowed frontend origins.
-- `GITHUB_TOKEN`: backend-only GitHub personal access token or OAuth access token.
-- `LLM_API_KEY`: optional provider key. The application works with its rule-based fallback without it.
-- `LLM_API_URL`: optional provider endpoint.
-
-Never add real secrets to `.env.example`, source control, or frontend code.
-
-## GitHub setup
-Create a fine-grained token with only the repositories and read permissions required. GitHub OAuth is the recommended multi-user production path; this starter uses a backend environment token. Review and authorize repositories before any analysis.
-
-## Docker
-Docker/Compose must be installed and running:
-```powershell
-docker compose up --build
-```
-Open `http://localhost:5173` and `http://localhost:4000/api/health`.
-
-## API
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/me`
-- `GET /api/dashboard`
-- `GET /api/github/repos`
-- `POST /api/repositories`
-- `GET /api/repositories`
-- `POST /api/scans`
-- `GET /api/scans`
-- `POST /api/scans/:id/findings`
-- `GET /api/findings`
-- `POST /api/ai/review`
-- `GET /api/docs`
-
-Interactive API documentation is available at `/api/docs` and health at `/api/health`.
-
-## Testing
-```powershell
-cd frontend
-npm.cmd test -- --run
-npm.cmd run build
-
-cd ../backend
-npm.cmd test
-```
-
-## Security and scanner behavior
-Repository code must only be scanned when authorized. CodeGuardian does not execute scanned repository code, automatically modify source, or push changes. The built-in fallback is heuristic and should be treated as unverified. Semgrep/container execution is for production hardening and should run on isolated, read-only input. Scanner findings and AI suggestions are explicitly distinguished in the API/UI model.
-
-## Screenshots
-Add application screenshots here.
-
-## Future enhancements
-- GitHub OAuth and encrypted token vault
-- Isolated worker queue and Semgrep/OSV result normalization
-- Full provider-adapter LLM integration
-- Real-time scan progress
-- PR comments and checks
-- Organization policy and audit logs
+<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
